@@ -312,23 +312,17 @@ figcaption.ph-note { max-width: none; align-items: center; font-size: 13px; line
 .hero__frame {
   position: relative;
   padding: 3px;
+  border-radius: 12px;
   background: #FFFFFF;
   border-bottom: 6px solid var(--amber);
-  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%, 0 38%);
 }
 .hero__photo {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
+  border-radius: 9px;
   object-fit: cover;
-  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%, 0 38%);
-}
-/* Rounded corners where shape() is supported; other browsers keep the square polygon above */
-@supports (clip-path: shape(from 0 0, line to 100% 0)) {
-  /* The two bends on the angled edge use curves whose control point is the original corner */
-  .hero__frame { clip-path: shape(from calc(16% + 12px) 0, hline to calc(100% - 12px), arc to 100% 12px of 12px cw, vline to calc(100% - 12px), arc to calc(100% - 12px) 100% of 12px cw, hline to 12px, arc to 0 calc(100% - 12px) of 12px cw, vline to calc(38% + 12px), curve to 1.12% 35.34% with 0 38%, line to 14.88% 2.66%, curve to calc(16% + 12px) 0 with 16% 0, close); }
-  .hero__photo { clip-path: shape(from calc(16% + 9px) 0, hline to calc(100% - 9px), arc to 100% 9px of 9px cw, vline to calc(100% - 9px), arc to calc(100% - 9px) 100% of 9px cw, hline to 9px, arc to 0 calc(100% - 9px) of 9px cw, vline to calc(38% + 9px), curve to 0.84% 36% with 0 38%, line to 15.16% 2%, curve to calc(16% + 9px) 0 with 16% 0, close); }
 }
 .hero__badge {
   position: absolute;
