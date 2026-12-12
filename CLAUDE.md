@@ -8,7 +8,9 @@
 
 ## Tech stack & commands
 - Plain HTML, CSS and vanilla JavaScript. No framework, no build step, no package manager.
-- Fonts: Barlow and Barlow Condensed from Google Fonts (linked in each page's <head>).
+- Fonts: Barlow and Barlow Condensed, self-hosted in `assets/fonts/` (see Assets).
+- Hosted on Vercel (henkelelectric.vercel.app), deployed from `main` on GitHub
+  (ThomasAHirsch/HenkelElectricWebsite). The `gh-pages` branch is an old copy.
 - Don't add frameworks, libraries or npm dependencies without approval.
 
 ## Repo structure
@@ -22,7 +24,7 @@ assets/
   js/contact.js       Contact form handler (sends through Web3Forms; see below)
   js/nav.js           Mobile menu toggle
   fonts/              Self-hosted Barlow + Barlow Condensed (.woff2) and their LICENSE.txt
-  images/             logo.svg, ABC member badge, site photos
+  images/             logo.svg, ABC member badge, site photos (*-web.jpg)
 design/
   Henkel Electric Website Design.html   Exported design mockup (reference only)
 CLAUDE.md, README.md
@@ -54,10 +56,17 @@ CLAUDE.md, README.md
 - `assets/images/logo.svg` is the official logo and the favicon. Don't edit or redraw it.
 - `ABCMemberBadge-white.png` has transparent margins that `.abc-badge` trims with negative
   margins. Keep that rule if the badge is resized.
+- Photos: commit web-sized copies named `*-web.jpg` (1600px wide for landscape, 1000–1200px
+  for portrait, roughly 150–400 KB). Full-size originals (`.jpeg`) stay out of git
+  (see .gitignore) and are kept outside the repo.
+- Gallery photos use `<img class="tile__img">` inside `.tile`, cropped with `object-fit: cover`.
+  To show more of a photo, change the grid row height, not the image.
 
 ### Placeholders
-- Content that still needs real material (photos, reviews, project captions) is marked with
-  the `.ph-tag` class and bracketed text like [Reviewer name]. Keep using that pattern.
+- Content that still needs real material is marked with the `.ph-tag` class and bracketed
+  text like [Reviewer name]. Keep using that pattern for new placeholders.
+- Exception: the owner chose to remove the gallery caption placeholders on Residential and
+  Commercial. Add captions there only when real titles and towns are provided.
 - The contact form sends through Web3Forms (`contact.js`, `fetch` to api.web3forms.com),
   which emails henkelelectric@sbcglobal.net. It needs `WEB3FORMS_ACCESS_KEY` set in contact.js.
 
@@ -72,7 +81,9 @@ CLAUDE.md, README.md
 - Service area: Lake, Cook, McHenry and DuPage Counties, Illinois
 - Motto: "No job or project is too big or too small."
 - Credentials: Licensed · Insured · Bonded; ABC Member
-- Service lists: [link to the file where the residential, commercial and specialized lists live]
+- Google Place ID: ChIJEzAxLSCBD4gRhKKWK-dv_lE (used in the review links on index.html)
+- Service lists: residential in residential.html (`.res-list`), commercial in commercial.html
+  (`.com-list`), specialized services in index.html (`.svc-grid`)
 
 ## Content rules
 - Never invent services, certifications, guarantees, awards, hours, prices,
@@ -87,7 +98,7 @@ CLAUDE.md, README.md
 - Amber text only on dark backgrounds. On light backgrounds, use an amber highlighter bar
   behind navy text, because amber text on white fails contrast.
 - Type: Barlow Condensed 700–800 uppercase for headings; Barlow for body text.
-- Logo: /assets/henkel-electric-logo.svg. Don't recolor or redraw it.
+- Logo: assets/images/logo.svg. Don't recolor or redraw it.
 - Motifs: lightning bolt and orbit ring. Use them sparingly.
 - Shared components: header, footer, CTA band, buttons, cards, section headers.
   Reuse these; don't create one-off versions.
@@ -98,10 +109,17 @@ CLAUDE.md, README.md
 - Visible amber focus ring on form inputs.
 
 ## Placeholders still open
-- Photos, Google rating/reviews (to come from the Google API), project gallery captions,
-  official ABC badge, live Google Map embed, contact form backend.
+- Google rating/reviews (index.html): currently typed in by hand. Plan on hold: a Vercel
+  function (`api/reviews.js`) calling Places API (New) Place Details with the key in a Vercel
+  env var `GOOGLE_PLACES_API_KEY`, plus `assets/js/reviews.js` to fill in the existing cards.
+- Live Google Map (index.html Service Area and contact.html mini-map): still the hand-drawn
+  SVG maps. On hold until there's a Maps Embed API key.
+- Project gallery captions (titles and towns).
+- Official ABC badge.
 
 ## Working agreements for Claude
 - Ask before adding dependencies or changing business facts.
-- Run [lint/build] before saying a change is done.
+- There's no lint or build step. Before saying a change is done, check it in a browser at
+  desktop and phone widths (headless Edge screenshots work; lazy-loaded images can come out
+  blank in them, so confirm image loading separately).
 - Keep diffs small; don't reformat files you didn't otherwise change.

@@ -3,6 +3,9 @@
 *.JPEG
 *.jpeg
 
+# Local Claude Code / editor settings
+.claude/
+
 # Operating system files
 Thumbs.db
 Desktop.ini
