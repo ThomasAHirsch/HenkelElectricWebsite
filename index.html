@@ -15,7 +15,6 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
   <linearGradient id="star-half"><stop offset="50%" stop-color="#E0951A"/><stop offset="50%" stop-color="#E0951A" stop-opacity="0"/></linearGradient>
 </svg>
@@ -60,13 +59,7 @@
     </div>
     <div class="hero__media">
       <svg class="hero__ring" aria-hidden="true" viewBox="0 0 600 600" fill="none"><ellipse cx="300" cy="300" rx="290" ry="120" stroke="#F5A623" stroke-opacity=".55" stroke-width="2" transform="rotate(-24 300 300)"/></svg>
-      <div class="hero__photo ph-photo" role="img" aria-label="Photo placeholder: Henkel electrician at work, or a home lit up at dusk" data-placeholder="photo">
-        <div class="ph-photo__inner">
-          <svg class="ic ic-line" width="44" height="44" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph-tag">Photo placeholder</span>
-          <span class="ph-photo__desc">Electrician at work, or a home lit up at dusk</span>
-        </div>
-      </div>
+      <div class="hero__frame"><img class="hero__photo" src="assets/images/WorkTrucks-web.jpg" alt="Two Henkel Electric work vans with ladder racks parked in front of the Henkel Electric sign" width="1600" height="1200" fetchpriority="high"></div>
       <div class="hero__badge">
         <div class="hero__badge-icon"><svg class="ic ic-fill" width="24" height="24" aria-hidden="true"><use href="#i-bolt"/></svg></div>
         <div class="hero__badge-text"><span class="hero__badge-title">Family-run</span><span class="hero__badge-sub">Est. 1975</span></div>
@@ -170,7 +163,7 @@
 <section class="split">
   <div class="split__grid">
     <a class="split__card" href="residential.html">
-      <div class="split__photo ph-photo ph-photo--a" role="img" aria-label="Photo placeholder: modern home interior with new lighting" data-placeholder="photo"><span class="ph-tag">Photo placeholder · Home interior</span></div>
+      <img class="split__photo" src="assets/images/ResidentialCard-web.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
       <div class="split__shade" aria-hidden="true"></div>
       <div class="split__body">
         <span class="split__kicker">For homeowners</span>
@@ -180,7 +173,7 @@
       </div>
     </a>
     <a class="split__card" href="commercial.html">
-      <div class="split__photo ph-photo ph-photo--b ph-photo--45" role="img" aria-label="Photo placeholder: commercial building or industrial interior" data-placeholder="photo"><span class="ph-tag">Photo placeholder · Commercial building</span></div>
+      <img class="split__photo" src="assets/images/CommercialCard-web.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
       <div class="split__shade" aria-hidden="true"></div>
       <div class="split__body">
         <span class="split__kicker">For businesses &amp; facilities</span>
